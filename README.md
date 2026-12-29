@@ -1,2 +1,2 @@
 # ktb5-john-ai
-AI
+AI Assignment Submitting Platform
