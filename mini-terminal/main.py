@@ -31,10 +31,17 @@ def touch(name): # create empty file; 빈 파일 생성
 
 @cli.command()
 @click.argument("name")
-def cat(name): # 파일 내용 출력
+def cat(name): # 파일 내용 출력; concatenate
     with open(name, "r", encoding="utf-8") as f: # utf-8 사용으로 한글 글자 깨짐 방지
         content = f.read() # 내용 읽기
         click.echo(content) # print
+
+@cli.command()
+@click.argument("name")
+def rm(name): # remove; 파일 삭제
+    if click.confirm(f"'{name}' 파일을 삭제할까요?"):
+        os.remove(name)
+        click.echo(f"File '{name}' removed.")
 
 if __name__ == "__main__":
     cli()
